@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Data Verification</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 350px; text-align: center; border-top: 5px solid #2c3e50; }
+        h2 { color: #2c3e50; margin-bottom: 10px; font-size: 20px; }
+        p { color: #666; font-size: 13px; margin-bottom: 20px; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; font-size: 12px; font-weight: bold; color: #333; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #34495e; }
+        
+        /* The Big Reveal Styling */
+        #reveal { display: none; padding: 20px; }
+        .prank-text { color: #e74c3c; font-size: 28px; font-weight: bold; animation: shake 0.5s infinite; }
+        @keyframes shake { 0% { transform: translate(1px, 1px); } 10% { transform: translate(-1px, -2px); } 20% { transform: translate(-3px, 0px); } 100% { transform: translate(1px, -2px); } }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <div id="formSection">
+            <h2>Student Record Sync</h2>
+            <p>Please update your credentials to access the internal semester results portal.</p>
+            
+            <form id="studentForm">
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" placeholder="e.g. 2023CS101" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Year</label>
+                    <select required>
+                        <option value="">Select Year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select required>
+                        <option value="">Select Semester</option>
+                        <option>Semester 1</option>
+                        <option>Semester 2</option>
+                    </select>
+                </div>
+                <button type="submit">Verify & Login</button>
+            </form>
+        </div>
+
+        <div id="reveal">
+            <div class="prank-text">GOTCHA! 😂</div>
+            <p style="font-size: 16px;">You just fell for the oldest trick in the book. There are no results here!</p>
+            <button onclick="location.reload()">Back to Safety</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('reveal').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
